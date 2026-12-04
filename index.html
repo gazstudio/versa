@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Versá Casa de Festas — Cachoeirinha, RS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF7F1; --cream2:#F4EDE3; --peach:#FDEBD8; --peach2:#F9DCC0;
+  --ink:#231812; --muted:#6B5D54; --terra:#9E3E06; --terra2:#C24E0A; --orange:#E86A12;
+  --yellow:#F2B705; --yellow2:#FFD23F; --dark:#1E130E; --dark2:#2A1A12;
+  --line:#E8DDD0; --card:#FFFFFF;
+  --radius:20px;
+  --shadow:0 20px 50px rgba(60,30,5,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:84px}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,[role="button"],select,input,textarea{font-family:inherit}
+button,[role="button"],select,input:not([type="checkbox"]){min-height:44px}
+h1,h2,h3{font-family:"Playfair Display",serif;line-height:1.05;margin:0;font-weight:600}
+h1 em,h2 em{font-style:italic;color:var(--terra);font-weight:600}
+.eyebrow{font-family:"Playfair Display",serif;font-style:italic;color:var(--terra);font-size:1.05rem;display:block;margin-bottom:.6rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:999px;font-weight:700;font-size:.95rem;border:1.5px solid transparent;cursor:pointer;transition:.25s;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--terra2),var(--orange));color:#fff;box-shadow:0 10px 24px rgba(194,78,10,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(194,78,10,.4)}
+.btn-outline{background:#fff;border-color:#D8CFC2;color:var(--ink)}
+.btn-outline:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-yellow{background:var(--yellow);color:#231600;box-shadow:0 10px 24px rgba(242,183,5,.4)}
+.btn-yellow:hover{transform:translateY(-2px)}
+
+/* HEADER */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(251,247,241,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(232,221,208,.8)}
+.header-in{max-width:1180px;margin:0 auto;padding:0 20px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:inline-flex;align-items:center;line-height:0}
+.logo img{height:46px;width:auto;display:block}
+.footer-logo img{height:58px;width:auto}
+nav.desktop{display:flex;gap:1.6rem;font-size:.92rem;font-weight:600}
+nav.desktop a{padding:8px 2px;position:relative}
+nav.desktop a::after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:0;background:var(--terra);transition:.25s}
+nav.desktop a:hover::after{width:100%}
+.header-cta{display:flex;align-items:center;gap:.6rem}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem}
+.mobile-menu{display:none;background:#fff;border-top:1px solid var(--line);padding:12px 20px 20px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 4px;font-weight:700;border-bottom:1px solid #F1E9DE}
+.mobile-menu a:last-child{border:0}
+
+/* HERO */
+.hero{position:relative;padding:130px 0 70px;overflow:hidden;background:radial-gradient(700px 400px at 15% 0%, #FFF3D6 0%, transparent 60%),radial-gradient(600px 400px at 90% 20%, #FFE8D6 0%, transparent 55%),var(--cream)}
+.hero-center{text-align:center;max-width:760px;margin:0 auto;position:relative;z-index:3}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:-.02em}
+.hero p{color:var(--muted);font-size:1.08rem;max-width:540px;margin:1.2rem auto 0}
+.hero-actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem}
+.hero-meta{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;margin-top:1.6rem;font-size:.88rem;font-weight:600;color:var(--muted)}
+.hero-meta span{display:flex;gap:.4rem;align-items:center}
+.polaroid{position:absolute;background:#fff;padding:10px 10px 8px;box-shadow:0 18px 40px rgba(60,30,5,.18);border-radius:6px;width:168px;z-index:2;transition:transform .4s}
+.polaroid:hover{transform:rotate(0deg) scale(1.05)!important;z-index:5}
+.polaroid .ph{aspect-ratio:4/4.6}
+.polaroid figcaption{font-family:"Caveat",cursive;font-size:1.35rem;text-align:center;line-height:1;padding-top:4px}
+.p1{left:3%;top:110px;transform:rotate(-6deg)} .p2{right:3%;top:105px;transform:rotate(5deg)}
+.p3{left:7%;top:360px;transform:rotate(4deg)} .p4{right:7%;top:360px;transform:rotate(-4deg)}
+.p5{left:50%;margin-left:-84px;bottom:18px;top:auto;transform:rotate(-2deg)}
+.hero{padding-bottom:250px}
+@media(max-width:900px){.hero{padding-bottom:40px}}
+@media(max-width:900px){.p1,.p2,.p3,.p4,.p5{position:relative;left:auto;right:auto;top:auto;margin:0} .polaroids-mobile{display:flex;gap:14px;overflow-x:auto;padding:22px 20px 14px;scroll-snap-type:x mandatory} .polaroids-mobile .polaroid{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:0;flex:0 0 150px;scroll-snap-align:center} .desktop-pols{display:none} }
+@media(min-width:901px){.polaroids-mobile{display:none}}
+
+/* IMAGE PLACEHOLDER */
+.ph{border:2px dashed #CBBBA6;background:linear-gradient(145deg,#F3E9DA,#EADCC6);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;gap:4px;color:#7A6650}
+.ph b{font-size:.78rem;letter-spacing:.02em;color:#5C4A36;word-break:break-all}
+.ph span{font-size:.7rem;opacity:.85}
+.ph .ico{font-size:1.4rem}
+.ph.dark{border-color:#5A4636;background:linear-gradient(145deg,#2E2018,#1E130E);color:#CBBBA6}
+.ph.dark b{color:#F2E6D5}
+
+/* FOTOS REAIS */
+.polaroid img.pol-img{width:100%;aspect-ratio:4/4.6;object-fit:cover;border-radius:3px;display:block}
+.about-visual .ph-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+.kids-photo img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:4px;display:block}
+.gallery .g-item{border-radius:16px;overflow:hidden;height:100%;margin:0;background:var(--cream2)}
+.gallery .g-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.gallery .g-item:hover img{transform:scale(1.05)}
+
+/* MARQUEE */
+.marquee{background:var(--dark);color:#F7EAD8;overflow:hidden;padding:14px 0;transform:rotate(-.6deg) scale(1.02)}
+.marquee-track{display:flex;gap:2.5rem;white-space:nowrap;width:max-content;animation:scroll 26s linear infinite;font-family:"Playfair Display",serif;font-style:italic;font-size:1.05rem}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:84px 0}
+.section-head{text-align:center;max-width:640px;margin:0 auto 2.6rem}
+.section-head h2{font-size:clamp(2rem,4vw,3rem)}
+.section-head p{color:var(--muted);margin-top:.7rem}
+.reveal{transform:translateY(18px);transition:transform .7s ease}
+.reveal.visible{transform:none}
+.reveal-d1{transition-delay:.08s}.reveal-d2{transition-delay:.16s}.reveal-d3{transition-delay:.24s}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.about-grid h2{font-size:clamp(2rem,4vw,3.1rem)}
+.about-grid p{color:var(--muted);margin-top:1rem}
+.about-visual{position:relative;min-height:420px}
+.sun{position:absolute;right:0;top:10px;width:340px;height:340px;background:radial-gradient(circle at 35% 35%, var(--yellow2), var(--yellow));border-radius:50%;opacity:.95}
+.sun::after{content:"";position:absolute;inset:18px;border:2px dashed rgba(255,255,255,.55);border-radius:50%}
+.about-visual .ph-card{position:absolute;background:#fff;padding:8px;border-radius:10px;box-shadow:var(--shadow)}
+.about-visual .ph-card .ph{border-radius:6px}
+.ac1{left:0;top:0;width:47%;transform:rotate(-3deg);z-index:1} .ac2{right:0;top:110px;width:47%;transform:rotate(2deg);z-index:2} .ac3{left:4%;bottom:0;width:44%;transform:rotate(-1deg);z-index:3}
+.about-visual{min-height:480px}
+@media(max-width:900px){.about-visual{min-height:430px}}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.4rem}
+.chip{background:#fff;border:1px solid var(--line);padding:.5rem .9rem;border-radius:999px;font-size:.85rem;font-weight:700}
+
+/* CELEBRATIONS */
+#celebracoes{background:var(--cream2)}
+.grid-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(60,30,5,.06)}
+.card{padding:1.7rem 1.5rem;border-right:1px solid #EFE6D9;border-bottom:1px solid #EFE6D9;transition:.25s;background:#fff}
+.card:hover{background:#FFF9F0;transform:translateY(-2px)}
+.card .icon{width:44px;height:44px;border-radius:12px;background:#FFF1E2;display:grid;place-items:center;font-size:1.25rem;margin-bottom:1rem}
+.card h3{font-size:1.35rem;margin-bottom:.5rem}
+.card p{color:var(--muted);font-size:.92rem;margin:0 0 1rem}
+.card a{font-weight:800;color:var(--terra);font-size:.9rem;display:inline-flex;gap:.4rem;align-items:center;padding:6px 0}
+.card a:hover{gap:.7rem}
+
+/* KIDS */
+#kids{background:linear-gradient(180deg,var(--peach),#FFF3E4)}
+.kids-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.kids-grid h2{font-size:clamp(2rem,4vw,3.1rem)}
+.kids-grid p{color:#6B4A33}
+.feat{list-style:none;padding:0;margin:1.4rem 0;display:grid;gap:.9rem}
+.feat li{display:flex;gap:.8rem;align-items:center;font-weight:700;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);padding:.8rem 1rem;border-radius:14px}
+.feat li span{width:36px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center;flex-shrink:0}
+.kids-photo{background:#F7EFE3;padding:14px 14px 10px;border-radius:8px;box-shadow:var(--shadow);transform:rotate(1.2deg)}
+.kids-photo .ph{aspect-ratio:4/3.4}
+.kids-photo figcaption{font-family:"Caveat",cursive;font-size:2rem;text-align:center}
+.dots{display:flex;gap:.45rem;justify-content:center;margin-top:1.4rem}
+.dots i{width:10px;height:10px;border-radius:999px;background:#D9B99A;display:block}
+.dots i.active{width:28px;background:var(--terra)}
+
+/* STRUCTURE */
+.struct-top{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:end;margin-bottom:2rem}
+.big-num{font-family:"Playfair Display",serif;font-size:clamp(4rem,9vw,7rem);line-height:.9;color:var(--terra);font-weight:700}
+.big-num small{display:block;font-family:"Plus Jakarta Sans";font-size:1rem;color:var(--muted);font-weight:600;margin-top:.6rem;letter-spacing:0}
+.struct-list{list-style:none;padding:0;margin:0}
+.struct-list li{display:flex;gap:.9rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line);font-weight:700;font-size:1.02rem}
+.struct-list li span{width:40px;height:40px;border-radius:12px;background:#FFF1E2;display:grid;place-items:center}
+.video-box{margin-top:2rem;background:#0F0B09;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:16/8.2;display:grid;place-items:center;text-align:center;color:#fff}
+.video-box .play{width:74px;height:52px;background:#FF0033;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;margin:0 auto 1rem;box-shadow:0 14px 30px rgba(255,0,51,.4)}
+.video-box b{font-size:.85rem;letter-spacing:.04em}
+.video-box span{display:block;color:#B9A99A;font-size:.82rem;margin-top:.3rem}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px}
+.gallery .ph{border-radius:16px;height:100%}
+.g-tall{grid-row:span 2}.g-wide{grid-column:span 2}.g-big{grid-column:span 2;grid-row:span 2}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,#7A2E04,var(--terra) 55%,#5C2203);color:#fff;text-align:center;border-radius:0}
+.cta h2{font-size:clamp(2.1rem,5vw,3.4rem);color:#fff}
+.cta h2 em{color:var(--yellow2)}
+.cta p{color:#F3D9C2;max-width:520px;margin:1rem auto 0}
+.cta .eyebrow{color:var(--yellow2)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:3rem;align-items:start}
+.contact-grid h2{font-size:clamp(2.2rem,4vw,3.2rem)}
+.info-line{margin-top:1.2rem;color:var(--muted)}
+.info-line strong{color:var(--ink);display:block;font-size:1.05rem}
+.socials{display:grid;gap:.6rem;margin-top:1.2rem}
+.socials a{display:flex;gap:.6rem;align-items:center;font-weight:700;padding:10px 0}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.6rem;box-shadow:var(--shadow)}
+.form-card label{font-weight:700;font-size:.9rem;display:block;margin-bottom:.4rem;margin-top:1rem}
+.form-card label:first-child{margin-top:0}
+.form-card input,.form-card select,.form-card textarea{width:100%;padding:.85rem 1rem;border:1.5px solid #E3D8C8;border-radius:12px;background:#FFFCF7;font-size:.95rem}
+.form-card textarea{min-height:96px;resize:vertical}
+.form-card input:focus,.form-card select:focus,.form-card textarea:focus{outline:2px solid var(--yellow);border-color:transparent}
+.form-card .btn{width:100%;justify-content:center;margin-top:1.2rem}
+.form-note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:.7rem}
+
+/* FOOTER */
+footer{background:var(--dark);color:#D8C7B8;padding:64px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;padding-bottom:2.5rem}
+footer .logo{color:#fff}
+footer h4{color:#8A7666;letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;margin:0 0 1rem}
+footer a{display:block;padding:6px 0;color:#EDE0D2;font-weight:600}
+footer a:hover{color:var(--yellow2)}
+.copy{border-top:1px solid #34241A;padding:18px 0;text-align:center;font-size:.85rem;color:#9A8574}
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;font-size:1.6rem;box-shadow:0 14px 30px rgba(37,211,102,.45);border:3px solid #fff}
+.progress{position:fixed;top:68px;left:0;height:3px;background:linear-gradient(90deg,var(--yellow),var(--orange));width:0;z-index:60}
+/* ÍCONES SOMENTE TRAÇO (SVG outline) */
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.btn svg.ic{width:18px;height:18px}
+.ph .ico svg.ic{width:30px;height:30px}
+.card .icon svg.ic{width:24px;height:24px;color:var(--terra)}
+.feat li span svg.ic,.struct-list li span svg.ic{width:20px;height:20px;color:var(--terra)}
+.hero-meta svg.ic{width:17px;height:17px;color:var(--terra)}
+.chip{display:inline-flex;align-items:center;gap:.45rem}
+.chip svg.ic{width:16px;height:16px;color:var(--terra)}
+.socials a svg.ic{width:19px;height:19px;color:var(--terra)}
+footer a svg.ic{width:18px;height:18px;vertical-align:-3px;margin-right:.45rem}
+footer a.btn svg.ic{margin-right:0}
+.float-wa svg.ic{width:28px;height:28px}
+.video-box .play svg.ic{width:24px;height:24px;color:#fff;margin-left:2px}
+.burger svg.ic{width:22px;height:22px}
+.marquee-track span{display:inline-flex;align-items:center}
+.marquee-track svg.ic{width:14px;height:14px;color:var(--yellow2)}
+
+@media(max-width:900px){
+  nav.desktop{display:none} .header-cta .btn{display:none} .burger{display:flex}
+  section{padding:60px 0} .hero{padding:104px 0 40px}
+  .about-grid,.kids-grid,.contact-grid,.struct-top{grid-template-columns:1fr;gap:2rem}
+  .grid-cards{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:130px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .about-visual{min-height:360px} .sun{width:260px;height:260px}
+  .video-box{aspect-ratio:16/10}
+}
+@media(max-width:520px){
+  .grid-cards{grid-template-columns:1fr} .footer-grid{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%;justify-content:center} .gallery{grid-auto-rows:120px}
+  .g-wide,.g-big{grid-column:span 2}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important} .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header>
+  <div class="header-in">
+    <a href="#inicio" class="logo" aria-label="Versá Casa de Festas — início"><img src="assets/logo.svg" alt="Versá Casa de Festas"></a>
+    <nav class="desktop" aria-label="Principal">
+      <a href="#inicio">Início</a><a href="#celebracoes">Celebrações</a><a href="#kids">Versá Kids</a><a href="#estrutura">Estrutura</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary" href="#contato">Solicitar orçamento →</a>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#inicio">Início</a><a href="#celebracoes">Celebrações</a><a href="#kids">Versá Kids</a><a href="#estrutura">Estrutura</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a>
+    <a class="btn btn-primary" href="#contato" style="justify-content:center;margin-top:10px;color:#fff">Solicitar orçamento →</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="desktop-pols">
+      <figure class="polaroid p1"><img class="pol-img" src="assets/hero-polaroid-1.webp" alt="Salão da Versá com pista de dança iluminada e projeção"><figcaption>Realizar</figcaption></figure>
+      <figure class="polaroid p2"><img class="pol-img" src="assets/hero-polaroid-6.webp" alt="Salão decorado com mesa posta para festa na Versá"><figcaption>Imaginar</figcaption></figure>
+      <figure class="polaroid p3"><img class="pol-img" src="assets/hero-polaroid-2.webp" alt="Lounge com sofá curvo e almofadas da Versá"><figcaption>Comemorar</figcaption></figure>
+      <figure class="polaroid p4"><img class="pol-img" src="assets/hero-polaroid-4.webp" alt="Deck externo e fachada da Versá ao entardecer"><figcaption>Especial</figcaption></figure>
+      <figure class="polaroid p5"><img class="pol-img" src="assets/hero-polaroid-3.webp" alt="Decoração de festa infantil temática na Versá"><figcaption>Memórias</figcaption></figure>
+    </div>
+    <div class="wrap hero-center">
+      <span class="eyebrow">Casa de Festas</span>
+      <h1>Grandes <em>momentos</em><br><em>merecem</em> um<br><em>lugar</em> especial.</h1>
+      <p>Na Versá, cada celebração ganha vida em um espaço pensado para reunir pessoas e criar memórias que ficam.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contato"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Solicitar orçamento →</a>
+        <a class="btn btn-outline" href="#estrutura">Conheça nosso espaço →</a>
+      </div>
+      <div class="hero-meta"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Cachoeirinha, RS</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg> 150 vagas gratuitas</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg> Gastronomia própria</span></div>
+    </div>
+    <div class="polaroids-mobile" aria-label="Fotos do espaço">
+      <figure class="polaroid"><img class="pol-img" src="assets/hero-polaroid-1.webp" alt="Salão da Versá com pista de dança iluminada e projeção"><figcaption>Realizar</figcaption></figure>
+      <figure class="polaroid"><img class="pol-img" src="assets/hero-polaroid-6.webp" alt="Salão decorado com mesa posta para festa na Versá"><figcaption>Imaginar</figcaption></figure>
+      <figure class="polaroid"><img class="pol-img" src="assets/hero-polaroid-2.webp" alt="Lounge com sofá curvo e almofadas da Versá"><figcaption>Comemorar</figcaption></figure>
+      <figure class="polaroid"><img class="pol-img" src="assets/hero-polaroid-4.webp" alt="Deck externo e fachada da Versá ao entardecer"><figcaption>Especial</figcaption></figure>
+      <figure class="polaroid"><img class="pol-img" src="assets/hero-polaroid-3.webp" alt="Decoração de festa infantil temática na Versá"><figcaption>Memórias</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <!-- O QUE IMPORTA -->
+  <section>
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <span class="eyebrow">O que importa</span>
+        <h2>Muito mais que um <em>espaço</em>. Um cenário <em>para viver o que importa</em>.</h2>
+        <p>A Versá reúne estrutura, decoração e gastronomia em um só lugar, das festas de criança aos casamentos, para você aproveitar cada minuto ao lado de quem ama.</p>
+        <div class="chips"><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg> Gastronomia própria</span><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5.5 5.5 0 0 1 5.5 5.5c0 3.6-3 6.5-5.5 6.5s-5.5-2.9-5.5-6.5A5.5 5.5 0 0 1 12 3Z"/><path d="m10.9 15.2-1 2.3h4.2l-1-2.3"/><path d="M12 17.5c-1 1.4 1 1.9.2 3.2"/></svg> Decoração</span><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg> Estacionamento gratuito</span></div>
+        <div style="margin-top:1.6rem"><a class="btn btn-outline" href="#galeria">Ver momentos na Versá →</a></div>
+      </div>
+      <div class="about-visual reveal reveal-d1">
+        <div class="sun"></div>
+        <div class="ph-card ac1"><img src="assets/hero-polaroid-4.webp" alt="Fachada e deck externo da Versá ao entardecer"></div>
+        <div class="ph-card ac2"><img src="assets/hero-polaroid-1.webp" alt="Salão da Versá com pista de dança iluminada"></div>
+        <div class="ph-card ac3"><img src="assets/hero-polaroid-6.webp" alt="Mesa posta e decoração no salão da Versá"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CELEBRAÇÕES -->
+  <section id="celebracoes">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Nossos melhores momentos</span>
+        <h2><em>Celebrações</em> e Eventos</h2>
+        <p>Aniversários e outros eventos particulares também têm lugar na Versá.</p>
+      </div>
+      <div class="grid-cards reveal" id="cardsGrid"></div>
+    </div>
+  </section>
+
+  <!-- VERSÁ KIDS -->
+  <section id="kids">
+    <div class="wrap kids-grid">
+      <div class="reveal">
+        <span class="eyebrow">Versá Kids</span>
+        <h2>A infância <em>merece festas extraordinárias</em></h2>
+        <p>Um universo de diversão e brincadeiras onde cada aniversário vira uma aventura de verdade.</p>
+        <ul class="feat">
+          <li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.54-.6-6.58-.68-7.26A4 4 0 0 0 17.32 5z"/></svg></span> Brinquedos tecnológicos</li>
+          <li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg></span> Recreação</li>
+          <li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span> Painel de LED</li>
+        </ul>
+        <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+          <a class="btn btn-yellow" href="#contato">Conhecer a Versá Kids →</a>
+          <a href="https://instagram.com/versaeventoskids" target="_blank" rel="noopener" style="font-weight:700;color:var(--terra);padding:12px 4px">@versaeventoskids</a>
+        </div>
+      </div>
+      <div class="reveal reveal-d1">
+        <figure class="kids-photo" style="margin:0">
+          <img src="assets/hero-polaroid-5.webp" alt="Crianças brincando no barco viking da Versá Kids">
+          <figcaption>Comemorar</figcaption>
+        </figure>
+        <div class="dots"><i class="active"></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTRUTURA -->
+  <section id="estrutura">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">A infraestrutura</span>
+        <h2 style="font-size:clamp(2rem,4vw,3.1rem)">Tudo pensado <em>para você aproveitar também</em></h2>
+      </div>
+      <div class="struct-top reveal">
+        <div class="big-num"><span id="counter">150</span> vagas<small>Estacionamento próprio e gratuito</small></div>
+        <ul class="struct-list">
+          <li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span> Gastronomia própria</li>
+          <li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5.5 5.5 0 0 1 5.5 5.5c0 3.6-3 6.5-5.5 6.5s-5.5-2.9-5.5-6.5A5.5 5.5 0 0 1 12 3Z"/><path d="m10.9 15.2-1 2.3h4.2l-1-2.3"/><path d="M12 17.5c-1 1.4 1 1.9.2 3.2"/></svg></span> Decoração</li>
+          <li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Espaço para receber a família toda</li>
+        </ul>
+      </div>
+      <div class="video-box reveal" style="background-image:linear-gradient(rgba(15,11,9,.45),rgba(15,11,9,.6)),url('assets/hero-polaroid-1.webp');background-size:cover;background-position:center">
+        <div>
+          <div class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></div>
+          <b>Tour pela Versá</b>
+          <span>Salão, pista de dança e todos os espaços da casa</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Momentos</span>
+        <h2>Momentos que falam por si.</h2>
+        <p>Cada festa tem sua história. Algumas das melhores começam aqui.</p>
+      </div>
+      <div class="gallery reveal" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap reveal">
+      <span class="eyebrow">Orçamento</span>
+      <h2>Seu próximo grande<br>momento começa aqui.</h2>
+      <p>Conte para nós o que você está planejando. Vamos ajudar a transformar sua ideia em um dia à sua altura.</p>
+      <div style="margin-top:1.8rem"><a class="btn btn-light" href="https://wa.me/555121659596?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20meu%20evento%20na%20Vers%C3%A1." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Vamos conversar pelo WhatsApp →</a></div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Fale conosco</span>
+        <h2>Vamos celebrar?</h2>
+        <div class="info-line">Endereço<strong>Avenida das Indústrias, 115, Cachoeirinha, RS</strong></div>
+        <div class="info-line">Telefone<strong>(51) 2165–9596</strong></div>
+        <div class="socials">
+          <a href="https://instagram.com/versaoseuevento" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg> @versaoseuevento</a>
+          <a href="https://instagram.com/versaeventoskids" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg> @versaeventoskids</a>
+          <a href="https://instagram.com/versaeventoskids" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg> Versá Eventos Kids</a>
+        </div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem">
+          <a class="btn btn-primary" href="https://wa.me/555121659596" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Avenida+das+Ind%C3%BAstrias%2C+115%2C+Cachoeirinha%2C+RS" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Ver no mapa →</a>
+        </div>
+      </div>
+      <form class="form-card reveal reveal-d1" id="quoteForm">
+        <label for="f-nome">Nome</label>
+        <input id="f-nome" required placeholder="Seu nome completo">
+        <label for="f-tipo">Tipo de evento</label>
+        <select id="f-tipo" required>
+          <option value="">Selecione…</option>
+          <option>Festa infantil</option><option>Casamento</option><option>Chá de bebê</option><option>Chá revelação</option><option>Aniversário</option><option>Palestra</option><option>15 Anos</option><option>Formatura</option><option>Outro</option>
+        </select>
+        <label for="f-data">Data prevista (opcional)</label>
+        <input id="f-data" type="date">
+        <label for="f-msg">Mensagem (opcional)</label>
+        <textarea id="f-msg" placeholder="Conte-nos mais sobre seu evento…"></textarea>
+        <button class="btn btn-primary" type="submit">Enviar pelo WhatsApp →</button>
+        <p class="form-note">Ao enviar, abrimos o WhatsApp com sua mensagem já preenchida.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#inicio" class="logo footer-logo" aria-label="Versá Casa de Festas — início"><img src="assets/logo-footer.svg" alt="Versá Casa de Festas"></a>
+        <p style="font-family:'Playfair Display',serif;font-style:italic;color:#CBB49E;margin:.8rem 0">Grandes momentos merecem um lugar especial.</p>
+        <p>Avenida das Indústrias, 115, Cachoeirinha, RS<br>(51) 2165–9596</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <a href="#inicio">Início</a><a href="#celebracoes">Celebrações</a><a href="#kids">Versá Kids</a><a href="#estrutura">Estrutura</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a>
+      </div>
+      <div>
+        <h4>Redes sociais</h4>
+        <a href="https://instagram.com/versaoseuevento" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg> @versaoseuevento</a>
+        <a href="https://instagram.com/versaeventoskids" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg> @versaeventoskids</a>
+        <a href="https://instagram.com/versaeventoskids" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg> Versá Eventos Kids</a>
+        <a class="btn btn-outline" href="https://wa.me/555121659596" target="_blank" rel="noopener" style="margin-top:.8rem;background:transparent;color:#fff;border-color:#4A3527"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> WhatsApp</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 Versá Casa de Festas. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/555121659596?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Vers%C3%A1." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+
+<script>
+var celebrations=[
+ {icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5.5 5.5 0 0 1 5.5 5.5c0 3.6-3 6.5-5.5 6.5s-5.5-2.9-5.5-6.5A5.5 5.5 0 0 1 12 3Z"/><path d="m10.9 15.2-1 2.3h4.2l-1-2.3"/><path d="M12 17.5c-1 1.4 1 1.9.2 3.2"/></svg>',title:"Festas infantis",text:"Festas cheias de diversão e brincadeiras, para a família toda aproveitar e guardar com carinho."},
+ {icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',title:"Casamentos",text:"Um lugar para comemorar o amor ao lado de quem você mais ama."},
+ {icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg>',title:"Chá de bebê",text:"Um ambiente acolhedor para festejar a chegada de uma nova vida."},
+ {icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',title:"Chá revelação",text:"Um espaço para compartilhar a emoção e a surpresa da grande revelação."},
+ {icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg>',title:"Aniversários",text:"Uma data para reunir família e amigos em um espaço pronto para receber a sua festa."},
+ {icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>',title:"Palestras",text:"Um espaço para reunir o seu público e dar vida à sua palestra."},
+ {icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.27-3.67a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.66a1 1 0 0 0 1.52-.29z"/><path d="M5 21h14"/></svg>',title:"15 Anos",text:"Uma data para brilhar, com família e amigos, em um lugar à altura do sonho."},
+ {icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.84l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>',title:"Formaturas",text:"Um espaço para comemorar a conquista de anos de estudo com turma, família e amigos."}
+];
+document.getElementById('cardsGrid').innerHTML=celebrations.map(function(c){
+ return '<article class="card"><div class="icon">'+c.icon+'</div><h3>'+c.title+'</h3><p>'+c.text+'</p><a href="#contato" data-type="'+c.title+'">Saber mais <span>→</span></a></article>';
+}).join('');
+document.querySelectorAll('#cardsGrid a').forEach(function(a){
+ a.addEventListener('click',function(){ var s=document.getElementById('f-tipo'); if(s){ for(var i=0;i<s.options.length;i++){ if(s.options[i].text===a.getAttribute('data-type')) s.selectedIndex=i; } } });
+});
+
+var gallery=[
+ {img:"assets/hero-polaroid-1.webp",label:"Salão principal e pista de dança da Versá",cls:"g-big"},
+ {img:"assets/hero-polaroid-2.webp",label:"Lounge com sofá curvo da Versá",cls:""},
+ {img:"assets/hero-polaroid-3.webp",label:"Festa infantil temática na Versá",cls:"g-tall"},
+ {img:"assets/hero-polaroid-6.webp",label:"Mesa posta no salão da Versá",cls:""},
+ {img:"assets/hero-polaroid-5.webp",label:"Crianças no barco viking da Versá Kids",cls:""},
+ {img:"assets/hero-polaroid-4.webp",label:"Deck externo da Versá ao entardecer",cls:"g-wide"},
+ {img:"assets/hero-polaroid-6.webp",label:"Salão decorado da Versá",cls:""},
+ {img:"assets/hero-polaroid-1.webp",label:"Pista de LED da Versá",cls:"g-tall"}
+];
+document.getElementById('galleryGrid').innerHTML=gallery.map(function(g){
+ return '<figure class="g-item '+g.cls+'"><img src="'+g.img+'" alt="'+g.label+'" loading="lazy"></figure>';
+}).join('');
+
+var words=["Festas infantis",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>',"Casamentos",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>',"Chá de bebê",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>',"Chá revelação",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>',"Aniversários",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>',"15 Anos",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>',"Formaturas",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>',"Palestras",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>'];
+var seq=words.concat(words).map(function(w){return '<span>'+w+'</span>'}).join('');
+document.getElementById('marqueeTrack').innerHTML=seq;
+
+// Menu mobile
+var icoMenu='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>', icoX='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+var burger=document.getElementById('burger'), menu=document.getElementById('mobileMenu');
+burger.addEventListener('click',function(){ var open=menu.classList.toggle('open'); burger.setAttribute('aria-expanded',open); burger.innerHTML=open?icoX:icoMenu; });
+menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ menu.classList.remove('open'); burger.innerHTML=icoMenu; }); });
+
+// Reveal on scroll
+var io=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } }); },{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+// Counter 150
+var counted=false;
+var io2=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting && !counted){ counted=true; var el=document.getElementById('counter'); var n=0; var t=setInterval(function(){ n+=3; if(n>=150){n=150;clearInterval(t);} el.textContent=n; },18); io2.disconnect(); } }); },{threshold:.4});
+io2.observe(document.getElementById('counter'));
+
+// Progress bar + parallax leve nos polaroids desktop
+var pols=document.querySelectorAll('.desktop-pols .polaroid');
+window.addEventListener('scroll',function(){
+ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+ document.getElementById('progress').style.width=p+'%';
+ if(window.innerWidth>900){ var y=window.scrollY; pols.forEach(function(el,i){ el.style.marginTop=(y*(i%2? -0.04:0.03))+'px'; }); }
+},{passive:true});
+
+// Form -> WhatsApp
+document.getElementById('quoteForm').addEventListener('submit',function(ev){
+ ev.preventDefault();
+ var nome=document.getElementById('f-nome').value.trim();
+ var tipo=document.getElementById('f-tipo').value;
+ var data=document.getElementById('f-data').value;
+ var msg=document.getElementById('f-msg').value.trim();
+ var text='Olá! Meu nome é '+nome+'. Quero um orçamento para: '+tipo+'.';
+ if(data){ var parts=data.split('-'); text+=' Data prevista: '+parts[2]+'/'+parts[1]+'/'+parts[0]+'.'; }
+ if(msg) text+=' '+msg;
+ window.open('https://wa.me/555121659596?text='+encodeURIComponent(text),'_blank');
+});
+</script>
+</body>
+</html>
