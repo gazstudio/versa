@@ -87,7 +87,7 @@ nav.desktop a:hover::after{width:100%}
 .polaroid img.pol-img{width:100%;aspect-ratio:4/4.6;object-fit:cover;border-radius:3px;display:block}
 .about-visual .ph-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
 .kids-photo img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:4px;display:block}
-.gallery .g-item{border-radius:16px;overflow:hidden;height:100%;margin:0;background:var(--cream2)}
+.gallery .g-item{border-radius:16px;overflow:hidden;margin:0;background:var(--cream2)}
 .gallery .g-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .gallery .g-item:hover img{transform:scale(1.05)}
 
@@ -147,21 +147,27 @@ section{padding:84px 0}
 .dots i.active{width:28px;background:var(--terra)}
 
 /* STRUCTURE */
-.struct-top{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:end;margin-bottom:2rem}
-.big-num{font-family:"Playfair Display",serif;font-size:clamp(4rem,9vw,7rem);line-height:.9;color:var(--terra);font-weight:700}
-.big-num small{display:block;font-family:"Plus Jakarta Sans";font-size:1rem;color:var(--muted);font-weight:600;margin-top:.6rem;letter-spacing:0}
-.struct-list{list-style:none;padding:0;margin:0}
-.struct-list li{display:flex;gap:.9rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line);font-weight:700;font-size:1.02rem}
-.struct-list li span{width:40px;height:40px;border-radius:12px;background:#FFF1E2;display:grid;place-items:center}
+.struct-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:14px;align-items:stretch}
+.struct-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.9rem 1.6rem;display:flex;flex-direction:column;justify-content:flex-start;min-height:224px;transition:transform .25s,box-shadow .25s}
+.struct-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.struct-icon{width:48px;height:48px;border-radius:14px;background:transparent;display:grid;place-items:center;margin-bottom:1.15rem;flex-shrink:0}
+.struct-card h3{font-size:1.3rem;margin-bottom:.45rem}
+.struct-card p{color:var(--muted);font-size:.92rem;margin:0;line-height:1.55}
+.struct-card--featured{background:linear-gradient(150deg,var(--terra2),var(--orange));color:#fff;border:none;position:relative;overflow:hidden;justify-content:flex-start}
+.struct-card--featured::after{content:"";position:absolute;right:-34px;top:-34px;width:128px;height:128px;border-radius:50%;border:24px solid rgba(255,255,255,.13);pointer-events:none}
+.struct-card--featured .struct-icon{background:transparent;color:#fff}
+.struct-num{font-family:"Playfair Display",serif;font-size:4.4rem;line-height:.95;font-weight:700;display:flex;align-items:baseline;gap:.45rem;position:relative;z-index:1}
+.struct-num small{font-family:"Plus Jakarta Sans",sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:.01em}
+.struct-card--featured h3{margin-top:.7rem;position:relative;z-index:1}
+.struct-card--featured p{color:#FFE9D2;position:relative;z-index:1}
 .video-box{margin-top:2rem;background:#0F0B09;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:16/8.2;display:grid;place-items:center;text-align:center;color:#fff}
 .video-box .play{width:74px;height:52px;background:#FF0033;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;margin:0 auto 1rem;box-shadow:0 14px 30px rgba(255,0,51,.4)}
 .video-box b{font-size:.85rem;letter-spacing:.04em}
 .video-box span{display:block;color:#B9A99A;font-size:.82rem;margin-top:.3rem}
 
 /* GALLERY */
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px}
-.gallery .ph{border-radius:16px;height:100%}
-.g-tall{grid-row:span 2}.g-wide{grid-column:span 2}.g-big{grid-column:span 2;grid-row:span 2}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gallery .g-item{aspect-ratio:4/3}
 
 /* CTA */
 .cta{background:linear-gradient(135deg,#7A2E04,var(--terra) 55%,#5C2203);color:#fff;text-align:center;border-radius:0}
@@ -201,7 +207,9 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .btn svg.ic{width:18px;height:18px}
 .ph .ico svg.ic{width:30px;height:30px}
 .card .icon svg.ic{width:24px;height:24px;color:var(--terra)}
-.feat li span svg.ic,.struct-list li span svg.ic{width:20px;height:20px;color:var(--terra)}
+.feat li span svg.ic{width:20px;height:20px;color:var(--terra)}
+.struct-icon svg.ic{width:22px;height:22px;color:var(--terra)}
+.struct-card--featured .struct-icon svg.ic{color:#fff}
 .hero-meta svg.ic{width:17px;height:17px;color:var(--terra)}
 .chip{display:inline-flex;align-items:center;gap:.45rem}
 .chip svg.ic{width:16px;height:16px;color:var(--terra)}
@@ -217,17 +225,19 @@ footer a.btn svg.ic{margin-right:0}
 @media(max-width:900px){
   nav.desktop{display:none} .header-cta .btn{display:none} .burger{display:flex}
   section{padding:60px 0} .hero{padding:104px 0 40px}
-  .about-grid,.kids-grid,.contact-grid,.struct-top{grid-template-columns:1fr;gap:2rem}
+  .about-grid,.kids-grid,.contact-grid{grid-template-columns:1fr;gap:2rem}
+  .struct-grid{grid-template-columns:1fr 1fr}
   .grid-cards{grid-template-columns:1fr 1fr}
-  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:130px}
+  .gallery{grid-template-columns:1fr 1fr;gap:12px}
   .footer-grid{grid-template-columns:1fr 1fr}
   .about-visual{min-height:360px} .sun{width:260px;height:260px}
   .video-box{aspect-ratio:16/10}
 }
 @media(max-width:520px){
+  .struct-grid{grid-template-columns:1fr}
+  .struct-card{min-height:0}
   .grid-cards{grid-template-columns:1fr} .footer-grid{grid-template-columns:1fr}
-  .hero-actions .btn{width:100%;justify-content:center} .gallery{grid-auto-rows:120px}
-  .g-wide,.g-big{grid-column:span 2}
+  .hero-actions .btn{width:100%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important} .reveal{opacity:1;transform:none}}
 </style>
@@ -343,17 +353,33 @@ footer a.btn svg.ic{margin-right:0}
   <!-- ESTRUTURA -->
   <section id="estrutura">
     <div class="wrap">
-      <div class="reveal">
+      <div class="section-head reveal">
         <span class="eyebrow">A infraestrutura</span>
-        <h2 style="font-size:clamp(2rem,4vw,3.1rem)">Tudo pensado <em>para você aproveitar também</em></h2>
+        <h2>Tudo pensado <em>para você aproveitar também</em></h2>
+        <p>Estrutura completa em um só lugar, para você só se preocupar em celebrar.</p>
       </div>
-      <div class="struct-top reveal">
-        <div class="big-num"><span id="counter">150</span> vagas<small>Estacionamento próprio e gratuito</small></div>
-        <ul class="struct-list">
-          <li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span> Gastronomia própria</li>
-          <li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5.5 5.5 0 0 1 5.5 5.5c0 3.6-3 6.5-5.5 6.5s-5.5-2.9-5.5-6.5A5.5 5.5 0 0 1 12 3Z"/><path d="m10.9 15.2-1 2.3h4.2l-1-2.3"/><path d="M12 17.5c-1 1.4 1 1.9.2 3.2"/></svg></span> Decoração</li>
-          <li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Espaço para receber a família toda</li>
-        </ul>
+      <div class="struct-grid reveal">
+        <article class="struct-card struct-card--featured">
+          <div class="struct-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div>
+          <div class="struct-num"><span id="counter">67</span><small>vagas</small></div>
+          <h3>Estacionamento próprio</h3>
+          <p>Gratuito para todos os convidados, dentro do espaço da Versá.</p>
+        </article>
+        <article class="struct-card">
+          <div class="struct-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
+          <h3>Gastronomia própria</h3>
+          <p>Menus preparados pela nossa equipe, no próprio espaço da festa.</p>
+        </article>
+        <article class="struct-card">
+          <div class="struct-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5.5 5.5 0 0 1 5.5 5.5c0 3.6-3 6.5-5.5 6.5s-5.5-2.9-5.5-6.5A5.5 5.5 0 0 1 12 3Z"/><path d="m10.9 15.2-1 2.3h4.2l-1-2.3"/><path d="M12 17.5c-1 1.4 1 1.9.2 3.2"/></svg></div>
+          <h3>Decoração</h3>
+          <p>Cenários e detalhes pensados para cada tipo de celebração.</p>
+        </article>
+        <article class="struct-card">
+          <div class="struct-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Para a família toda</h3>
+          <p>Espaço amplo e confortável para receber todos os seus convidados.</p>
+        </article>
       </div>
       <div class="video-box reveal" style="background-image:linear-gradient(rgba(15,11,9,.45),rgba(15,11,9,.6)),url('assets/hero-polaroid-1.webp');background-size:cover;background-position:center">
         <div>
@@ -370,7 +396,7 @@ footer a.btn svg.ic{margin-right:0}
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Momentos</span>
-        <h2>Momentos que falam por si.</h2>
+        <h2><em>Momentos</em> que falam por si.</h2>
         <p>Cada festa tem sua história. Algumas das melhores começam aqui.</p>
       </div>
       <div class="gallery reveal" id="galleryGrid"></div>
@@ -469,17 +495,17 @@ document.querySelectorAll('#cardsGrid a').forEach(function(a){
 });
 
 var gallery=[
- {img:"assets/hero-polaroid-1.webp",label:"Salão principal e pista de dança da Versá",cls:"g-big"},
- {img:"assets/hero-polaroid-2.webp",label:"Lounge com sofá curvo da Versá",cls:""},
- {img:"assets/hero-polaroid-3.webp",label:"Festa infantil temática na Versá",cls:"g-tall"},
- {img:"assets/hero-polaroid-6.webp",label:"Mesa posta no salão da Versá",cls:""},
- {img:"assets/hero-polaroid-5.webp",label:"Crianças no barco viking da Versá Kids",cls:""},
- {img:"assets/hero-polaroid-4.webp",label:"Deck externo da Versá ao entardecer",cls:"g-wide"},
- {img:"assets/hero-polaroid-6.webp",label:"Salão decorado da Versá",cls:""},
- {img:"assets/hero-polaroid-1.webp",label:"Pista de LED da Versá",cls:"g-tall"}
+ {img:"assets/hero-polaroid-1.webp",label:"Salão principal e pista de dança da Versá"},
+ {img:"assets/hero-polaroid-2.webp",label:"Lounge com sofá curvo da Versá"},
+ {img:"assets/hero-polaroid-3.webp",label:"Festa infantil temática na Versá"},
+ {img:"assets/hero-polaroid-6.webp",label:"Mesa posta no salão da Versá"},
+ {img:"assets/hero-polaroid-5.webp",label:"Crianças no barco viking da Versá Kids"},
+ {img:"assets/hero-polaroid-4.webp",label:"Deck externo da Versá ao entardecer"},
+ {img:"assets/hero-polaroid-6.webp",label:"Salão decorado da Versá"},
+ {img:"assets/hero-polaroid-1.webp",label:"Pista de LED da Versá"}
 ];
 document.getElementById('galleryGrid').innerHTML=gallery.map(function(g){
- return '<figure class="g-item '+g.cls+'"><img src="'+g.img+'" alt="'+g.label+'" loading="lazy"></figure>';
+ return '<figure class="g-item"><img src="'+g.img+'" alt="'+g.label+'" loading="lazy"></figure>';
 }).join('');
 
 var words=["Festas infantis",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>',"Casamentos",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>',"Chá de bebê",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>',"Chá revelação",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>',"Aniversários",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>',"15 Anos",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>',"Formaturas",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>',"Palestras",'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>'];
@@ -498,7 +524,7 @@ document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 
 // Counter 150
 var counted=false;
-var io2=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting && !counted){ counted=true; var el=document.getElementById('counter'); var n=0; var t=setInterval(function(){ n+=3; if(n>=150){n=150;clearInterval(t);} el.textContent=n; },18); io2.disconnect(); } }); },{threshold:.4});
+var io2=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting && !counted){ counted=true; var el=document.getElementById('counter'); var n=67; el.textContent=n; var t=setInterval(function(){ n+=2; if(n>=150){n=150;clearInterval(t);} el.textContent=n; },22); io2.disconnect(); } }); },{threshold:.4});
 io2.observe(document.getElementById('counter'));
 
 // Progress bar + parallax leve nos polaroids desktop
