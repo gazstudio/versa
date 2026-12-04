@@ -19,9 +19,12 @@
   --shadow:0 20px 50px rgba(60,30,5,.12);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth; scroll-padding-top:84px}
-body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
-img{max-width:100%;display:block}
+html{scroll-behavior:smooth; scroll-padding-top:84px;overflow-x:hidden;max-width:100%}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;max-width:100%;width:100%}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+img,svg,video,iframe{max-width:100%}
+img{display:block}
+main,section,footer,header{max-width:100%}
 a{color:inherit;text-decoration:none}
 button,[role="button"],select,input,textarea{font-family:inherit}
 button,[role="button"],select,input:not([type="checkbox"]){min-height:44px}
@@ -49,7 +52,9 @@ nav.desktop a{padding:8px 2px;position:relative}
 nav.desktop a::after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:0;background:var(--terra);transition:.25s}
 nav.desktop a:hover::after{width:100%}
 .header-cta{display:flex;align-items:center;gap:.6rem}
-.burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem}
+.header-cta .btn{padding:.55rem 1rem;font-size:.85rem}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;color:var(--terra)}
+.burger svg.ic{color:var(--terra)}
 .mobile-menu{display:none;background:#fff;border-top:1px solid var(--line);padding:12px 20px 20px}
 .mobile-menu.open{display:block}
 .mobile-menu a{display:block;padding:12px 4px;font-weight:700;border-bottom:1px solid #F1E9DE}
@@ -59,7 +64,7 @@ nav.desktop a:hover::after{width:100%}
 .hero{position:relative;padding:130px 0 70px;overflow:hidden;background:radial-gradient(700px 400px at 15% 0%, #FFF3D6 0%, transparent 60%),radial-gradient(600px 400px at 90% 20%, #FFE8D6 0%, transparent 55%),var(--cream)}
 .hero-center{text-align:center;max-width:760px;margin:0 auto;position:relative;z-index:3}
 .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:-.02em}
-.hero p{color:var(--muted);font-size:1.08rem;max-width:540px;margin:1.2rem auto 0}
+.hero p{color:var(--muted);font-size:.95rem;max-width:540px;margin:1.2rem auto 0}
 .hero-actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem}
 .hero-meta{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;margin-top:1.6rem;font-size:.88rem;font-weight:600;color:var(--muted)}
 .hero-meta span{display:flex;gap:.4rem;align-items:center}
@@ -72,7 +77,7 @@ nav.desktop a:hover::after{width:100%}
 .p5{left:50%;margin-left:-84px;bottom:18px;top:auto;transform:rotate(-2deg)}
 .hero{padding-bottom:250px}
 @media(max-width:900px){.hero{padding-bottom:40px}}
-@media(max-width:900px){.p1,.p2,.p3,.p4,.p5{position:relative;left:auto;right:auto;top:auto;margin:0} .polaroids-mobile{display:flex;gap:14px;overflow-x:auto;padding:22px 20px 14px;scroll-snap-type:x mandatory} .polaroids-mobile .polaroid{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:0;flex:0 0 150px;scroll-snap-align:center} .desktop-pols{display:none} }
+@media(max-width:900px){.p1,.p2,.p3,.p4,.p5{position:relative;left:auto;right:auto;top:auto;margin:0} .polaroids-mobile{display:flex;gap:14px;overflow-x:auto;max-width:100%;width:100%;padding:22px 20px 14px;scroll-snap-type:x mandatory} .polaroids-mobile .polaroid{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:0;flex:0 0 150px;scroll-snap-align:center} .desktop-pols{display:none} }
 @media(min-width:901px){.polaroids-mobile{display:none}}
 
 /* IMAGE PLACEHOLDER */
@@ -92,7 +97,7 @@ nav.desktop a:hover::after{width:100%}
 .gallery .g-item:hover img{transform:scale(1.05)}
 
 /* MARQUEE */
-.marquee{background:var(--dark);color:#F7EAD8;overflow:hidden;padding:14px 0;transform:rotate(-.6deg) scale(1.02)}
+.marquee{background:var(--dark);color:#F7EAD8;overflow:hidden;padding:14px 0;transform:rotate(-.6deg);width:100%;max-width:100%}
 .marquee-track{display:flex;gap:2.5rem;white-space:nowrap;width:max-content;animation:scroll 26s linear infinite;font-family:"Playfair Display",serif;font-style:italic;font-size:1.05rem}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
@@ -100,7 +105,7 @@ nav.desktop a:hover::after{width:100%}
 section{padding:84px 0}
 .section-head{text-align:center;max-width:640px;margin:0 auto 2.6rem}
 .section-head h2{font-size:clamp(2rem,4vw,3rem)}
-.section-head p{color:var(--muted);margin-top:.7rem}
+.section-head p{color:var(--muted);margin-top:.7rem;font-size:.92rem}
 .reveal{transform:translateY(18px);transition:transform .7s ease}
 .reveal.visible{transform:none}
 .reveal-d1{transition-delay:.08s}.reveal-d2{transition-delay:.16s}.reveal-d3{transition-delay:.24s}
@@ -108,7 +113,7 @@ section{padding:84px 0}
 /* ABOUT */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
 .about-grid h2{font-size:clamp(2rem,4vw,3.1rem)}
-.about-grid p{color:var(--muted);margin-top:1rem}
+.about-grid p{color:var(--muted);margin-top:1rem;font-size:.94rem}
 .about-visual{position:relative;min-height:420px}
 .sun{position:absolute;right:0;top:10px;width:340px;height:340px;background:radial-gradient(circle at 35% 35%, var(--yellow2), var(--yellow));border-radius:50%;opacity:.95}
 .sun::after{content:"";position:absolute;inset:18px;border:2px dashed rgba(255,255,255,.55);border-radius:50%}
@@ -125,9 +130,9 @@ section{padding:84px 0}
 .grid-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(60,30,5,.06)}
 .card{padding:1.7rem 1.5rem;border-right:1px solid #EFE6D9;border-bottom:1px solid #EFE6D9;transition:.25s;background:#fff}
 .card:hover{background:#FFF9F0;transform:translateY(-2px)}
-.card .icon{width:44px;height:44px;border-radius:12px;background:#FFF1E2;display:grid;place-items:center;font-size:1.25rem;margin-bottom:1rem}
+.card .icon{width:44px;height:44px;border-radius:12px;background:transparent;display:grid;place-items:center;font-size:1.25rem;margin-bottom:1rem}
 .card h3{font-size:1.35rem;margin-bottom:.5rem}
-.card p{color:var(--muted);font-size:.92rem;margin:0 0 1rem}
+.card p{color:var(--muted);font-size:.86rem;margin:0 0 1rem}
 .card a{font-weight:800;color:var(--terra);font-size:.9rem;display:inline-flex;gap:.4rem;align-items:center;padding:6px 0}
 .card a:hover{gap:.7rem}
 
@@ -135,7 +140,7 @@ section{padding:84px 0}
 #kids{background:linear-gradient(180deg,var(--peach),#FFF3E4)}
 .kids-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
 .kids-grid h2{font-size:clamp(2rem,4vw,3.1rem)}
-.kids-grid p{color:#6B4A33}
+.kids-grid p{color:#6B4A33;font-size:.94rem}
 .feat{list-style:none;padding:0;margin:1.4rem 0;display:grid;gap:.9rem}
 .feat li{display:flex;gap:.8rem;align-items:center;font-weight:700;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);padding:.8rem 1rem;border-radius:14px}
 .feat li span{width:36px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center;flex-shrink:0}
@@ -143,8 +148,17 @@ section{padding:84px 0}
 .kids-photo .ph{aspect-ratio:4/3.4}
 .kids-photo figcaption{font-family:"Caveat",cursive;font-size:2rem;text-align:center}
 .dots{display:flex;gap:.45rem;justify-content:center;margin-top:1.4rem}
-.dots i{width:10px;height:10px;border-radius:999px;background:#D9B99A;display:block}
+.dots i{width:10px;height:10px;border-radius:999px;background:#D9B99A;display:block;cursor:pointer;transition:.3s}
 .dots i.active{width:28px;background:var(--terra)}
+
+/* SLIDER VERSÁ KIDS */
+.ks-viewport{overflow:hidden;border-radius:4px;width:100%}
+.ks-track{display:flex;transition:transform .6s ease;width:100%}
+.kids-grid>*,.about-grid>*,.contact-grid>*,.struct-grid>*,.footer-grid>*{min-width:0}
+.kids-photo{max-width:100%}
+.ks-slide{flex:0 0 100%;min-width:0}
+.ks-slide img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:4px;display:block}
+.ks-cap{display:block;font-family:"Caveat",cursive;font-size:2rem;text-align:center;line-height:1.2;padding-top:6px}
 
 /* STRUCTURE */
 .struct-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:14px;align-items:stretch}
@@ -152,7 +166,7 @@ section{padding:84px 0}
 .struct-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .struct-icon{width:48px;height:48px;border-radius:14px;background:transparent;display:grid;place-items:center;margin-bottom:1.15rem;flex-shrink:0}
 .struct-card h3{font-size:1.3rem;margin-bottom:.45rem}
-.struct-card p{color:var(--muted);font-size:.92rem;margin:0;line-height:1.55}
+.struct-card p{color:var(--muted);font-size:.86rem;margin:0;line-height:1.55}
 .struct-card--featured{background:linear-gradient(150deg,var(--terra2),var(--orange));color:#fff;border:none;position:relative;overflow:hidden;justify-content:flex-start}
 .struct-card--featured::after{content:"";position:absolute;right:-34px;top:-34px;width:128px;height:128px;border-radius:50%;border:24px solid rgba(255,255,255,.13);pointer-events:none}
 .struct-card--featured .struct-icon{background:transparent;color:#fff}
@@ -173,7 +187,7 @@ section{padding:84px 0}
 .cta{background:linear-gradient(135deg,#7A2E04,var(--terra) 55%,#5C2203);color:#fff;text-align:center;border-radius:0}
 .cta h2{font-size:clamp(2.1rem,5vw,3.4rem);color:#fff}
 .cta h2 em{color:var(--yellow2)}
-.cta p{color:#F3D9C2;max-width:520px;margin:1rem auto 0}
+.cta p{color:#F3D9C2;max-width:520px;margin:1rem auto 0;font-size:.94rem}
 .cta .eyebrow{color:var(--yellow2)}
 
 /* CONTACT */
@@ -201,6 +215,12 @@ footer a{display:block;padding:6px 0;color:#EDE0D2;font-weight:600}
 footer a:hover{color:var(--yellow2)}
 .copy{border-top:1px solid #34241A;padding:18px 0;text-align:center;font-size:.85rem;color:#9A8574}
 .float-wa{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;font-size:1.6rem;box-shadow:0 14px 30px rgba(37,211,102,.45);border:3px solid #fff}
+.mobile-quote{display:none}
+@media(max-width:900px){
+  .mobile-quote{display:flex;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:65;justify-content:center;padding:.85rem 1.2rem;font-size:.95rem}
+  .float-wa{bottom:92px}
+  footer{padding-bottom:64px}
+}
 .progress{position:fixed;top:68px;left:0;height:3px;background:linear-gradient(90deg,var(--yellow),var(--orange));width:0;z-index:60}
 /* ÍCONES SOMENTE TRAÇO (SVG outline) */
 svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
@@ -279,7 +299,7 @@ footer a.btn svg.ic{margin-right:0}
         <a class="btn btn-primary" href="#contato"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Solicitar orçamento →</a>
         <a class="btn btn-outline" href="#estrutura">Conheça nosso espaço →</a>
       </div>
-      <div class="hero-meta"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Cachoeirinha, RS</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg> 150 vagas gratuitas</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg> Gastronomia própria</span></div>
+      <div class="hero-meta"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Cachoeirinha, RS</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg> 150 vagas gratuitas</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg> Gastronomia própria</span></div>
     </div>
     <div class="polaroids-mobile" aria-label="Fotos do espaço">
       <figure class="polaroid"><img class="pol-img" src="assets/hero-polaroid-1.webp" alt="Salão da Versá com pista de dança iluminada e projeção"><figcaption>Realizar</figcaption></figure>
@@ -299,7 +319,7 @@ footer a.btn svg.ic{margin-right:0}
         <span class="eyebrow">O que importa</span>
         <h2>Muito mais que um <em>espaço</em>. Um cenário <em>para viver o que importa</em>.</h2>
         <p>A Versá reúne estrutura, decoração e gastronomia em um só lugar, das festas de criança aos casamentos, para você aproveitar cada minuto ao lado de quem ama.</p>
-        <div class="chips"><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg> Gastronomia própria</span><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5.5 5.5 0 0 1 5.5 5.5c0 3.6-3 6.5-5.5 6.5s-5.5-2.9-5.5-6.5A5.5 5.5 0 0 1 12 3Z"/><path d="m10.9 15.2-1 2.3h4.2l-1-2.3"/><path d="M12 17.5c-1 1.4 1 1.9.2 3.2"/></svg> Decoração</span><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg> Estacionamento gratuito</span></div>
+        <div class="chips"><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg> Gastronomia própria</span><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5.5 5.5 0 0 1 5.5 5.5c0 3.6-3 6.5-5.5 6.5s-5.5-2.9-5.5-6.5A5.5 5.5 0 0 1 12 3Z"/><path d="m10.9 15.2-1 2.3h4.2l-1-2.3"/><path d="M12 17.5c-1 1.4 1 1.9.2 3.2"/></svg> Decoração</span><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg> Estacionamento gratuito</span></div>
         <div style="margin-top:1.6rem"><a class="btn btn-outline" href="#galeria">Ver momentos na Versá →</a></div>
       </div>
       <div class="about-visual reveal reveal-d1">
@@ -342,10 +362,15 @@ footer a.btn svg.ic{margin-right:0}
       </div>
       <div class="reveal reveal-d1">
         <figure class="kids-photo" style="margin:0">
-          <img src="assets/hero-polaroid-5.webp" alt="Crianças brincando no barco viking da Versá Kids">
-          <figcaption>Comemorar</figcaption>
+          <div class="ks-viewport">
+            <div class="ks-track" id="ksTrack">
+              <div class="ks-slide"><img src="assets/hero-polaroid-5.webp" alt="Crianças brincando no barco viking da Versá Kids"><span class="ks-cap">Comemorar</span></div>
+              <div class="ks-slide"><img src="assets/hero-polaroid-3.webp" alt="Decoração de festa infantil temática na Versá Kids"><span class="ks-cap">Memórias</span></div>
+              <div class="ks-slide"><img src="assets/hero-polaroid-1.webp" alt="Salão da Versá com pista de dança iluminada para festas infantis"><span class="ks-cap">Realizar</span></div>
+            </div>
+          </div>
         </figure>
-        <div class="dots"><i class="active"></i><i></i><i></i></div>
+        <div class="dots" id="ksDots"><i class="active"></i><i></i><i></i></div>
       </div>
     </div>
   </section>
@@ -360,7 +385,7 @@ footer a.btn svg.ic{margin-right:0}
       </div>
       <div class="struct-grid reveal">
         <article class="struct-card struct-card--featured">
-          <div class="struct-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div>
+          <div class="struct-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></div>
           <div class="struct-num"><span id="counter">67</span><small>vagas</small></div>
           <h3>Estacionamento próprio</h3>
           <p>Gratuito para todos os convidados, dentro do espaço da Versá.</p>
@@ -476,6 +501,8 @@ footer a.btn svg.ic{margin-right:0}
 
 <a class="float-wa" href="https://wa.me/555121659596?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Vers%C3%A1." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
 
+<a class="btn btn-primary mobile-quote" href="#contato">Solicitar orçamento →</a>
+
 <script>
 var celebrations=[
  {icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5.5 5.5 0 0 1 5.5 5.5c0 3.6-3 6.5-5.5 6.5s-5.5-2.9-5.5-6.5A5.5 5.5 0 0 1 12 3Z"/><path d="m10.9 15.2-1 2.3h4.2l-1-2.3"/><path d="M12 17.5c-1 1.4 1 1.9.2 3.2"/></svg>',title:"Festas infantis",text:"Festas cheias de diversão e brincadeiras, para a família toda aproveitar e guardar com carinho."},
@@ -534,6 +561,18 @@ window.addEventListener('scroll',function(){
  document.getElementById('progress').style.width=p+'%';
  if(window.innerWidth>900){ var y=window.scrollY; pols.forEach(function(el,i){ el.style.marginTop=(y*(i%2? -0.04:0.03))+'px'; }); }
 },{passive:true});
+
+// Slider Versá Kids — 3 imagens em loop
+var ksTrack=document.getElementById('ksTrack');
+var ksDots=document.querySelectorAll('#ksDots i');
+var ksIdx=0, ksTimer=null;
+function ksGo(i){ ksIdx=(i+3)%3; ksTrack.style.transform='translateX(-'+(ksIdx*100)+'%)'; ksDots.forEach(function(d,j){ d.classList.toggle('active',j===ksIdx); }); }
+function ksAuto(){ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; clearInterval(ksTimer); ksTimer=setInterval(function(){ ksGo(ksIdx+1); },3500); }
+ksDots.forEach(function(d,j){ d.addEventListener('click',function(){ ksGo(j); ksAuto(); }); });
+var ksStartX=null;
+ksTrack.addEventListener('touchstart',function(e){ ksStartX=e.touches[0].clientX; },{passive:true});
+ksTrack.addEventListener('touchend',function(e){ if(ksStartX===null) return; var dx=e.changedTouches[0].clientX-ksStartX; if(Math.abs(dx)>40){ ksGo(ksIdx+(dx<0?1:-1)); ksAuto(); } ksStartX=null; },{passive:true});
+ksAuto();
 
 // Form -> WhatsApp
 document.getElementById('quoteForm').addEventListener('submit',function(ev){
